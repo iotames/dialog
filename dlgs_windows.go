@@ -29,6 +29,10 @@ func (b *MsgBuilder) yesNo() bool {
 	return r == w32.IDYES
 }
 
+func (b *MsgBuilder) yesNoCustom(yesText, noText string) (bool, error) {
+	return customConfirmBox(firstOf(b.Dlg.Title, "Confirm?"), b.Msg, yesText, noText)
+}
+
 func (b *MsgBuilder) info() {
 	w32.MessageBox(w32.HWND(0), b.Msg, firstOf(b.Dlg.Title, "Information"), w32.MB_OK|w32.MB_ICONINFORMATION)
 }
